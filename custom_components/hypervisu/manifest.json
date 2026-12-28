@@ -1,0 +1,13 @@
+{
+  "domain": "hypervisu",
+  "name": "HyperVisu",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://hypervisu.com",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://hypervisu.com",
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": ["_hypervisu._tcp.local."]
+}

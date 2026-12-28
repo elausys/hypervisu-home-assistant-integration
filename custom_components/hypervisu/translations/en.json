@@ -1,0 +1,59 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Connect to HyperVisu",
+        "description": "Enter the address of your HyperVisu server on the local network.",
+        "data": { "host": "Address" },
+        "data_description": { "host": "For example 192.168.1.20" }
+      },
+      "pair": {
+        "title": "Pair with {name}",
+        "description": "In the HyperVisu admin panel, switch on the Home Assistant bridge and ask for a pairing code, then enter the code here.\n\nServer: {serial}",
+        "data": { "code": "Pairing code" },
+        "data_description": { "code": "8 digits, valid for 10 minutes" }
+      },
+      "reauth_confirm": {
+        "title": "Pair again with {name}",
+        "description": "{name} no longer accepts this Home Assistant. A new pairing code is needed."
+      },
+      "reconfigure": {
+        "title": "Change the address",
+        "data": { "host": "Address" },
+        "data_description": { "host": "For example 192.168.1.20" }
+      }
+    },
+    "error": {
+      "bad_code": "This code is wrong or no longer valid. Ask for a new one in HyperVisu.",
+      "bridge_off": "The Home Assistant bridge is switched off on this HyperVisu server.",
+      "cannot_connect": "The server does not answer at this address.",
+      "not_hypervisu": "This address does not belong to a HyperVisu server.",
+      "server_too_old": "This HyperVisu server needs an update before it can be used with Home Assistant.",
+      "too_many_tries": "Too many tries. Wait a minute.",
+      "wrong_server": "Another HyperVisu server answers at this address.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This HyperVisu server is already set up.",
+      "already_in_progress": "This HyperVisu server is already being set up.",
+      "cannot_connect": "The server does not answer.",
+      "not_hypervisu": "This is not a HyperVisu server.",
+      "reauth_successful": "Home Assistant is paired again.",
+      "reconfigure_successful": "The address was changed.",
+      "wrong_server": "Another HyperVisu server answers at this address."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": { "message": "{device}: the HyperVisu server is not connected." },
+    "failed": { "message": "{device}: the command failed." },
+    "no_answer": { "message": "{device}: the HyperVisu server did not answer in time." },
+    "not_authorized": { "message": "The HyperVisu server no longer accepts this Home Assistant." },
+    "not_supported": { "message": "{device} cannot do this." },
+    "out_of_range": { "message": "{device}: this value is outside its limits." },
+    "server_not_ready": { "message": "The HyperVisu server does not answer." },
+    "unknown_device": { "message": "{device} no longer exists in HyperVisu." },
+    "unreachable": { "message": "{device} does not respond." },
+    "unsupported_version": { "message": "This integration and the HyperVisu server do not understand each other. Update both." }
+  }
+}
