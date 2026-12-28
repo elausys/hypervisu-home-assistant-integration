@@ -1,0 +1,175 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "HyperVisu에 연결",
+        "description": "로컬 네트워크에 있는 HyperVisu 서버의 주소를 입력하세요.",
+        "data": {
+          "host": "주소"
+        },
+        "data_description": {
+          "host": "예: 192.168.1.20"
+        }
+      },
+      "pair": {
+        "title": "{name} 페어링",
+        "description": "HyperVisu 관리 패널에서 Home Assistant 브리지를 켜고 페어링 코드를 요청한 다음 여기에 입력하세요.\n\n서버: {serial}",
+        "data": {
+          "code": "페어링 코드"
+        },
+        "data_description": {
+          "code": "8자리 숫자, 10분간 유효"
+        }
+      },
+      "reauth_confirm": {
+        "title": "{name} 다시 페어링",
+        "description": "{name}이(가) 더 이상 이 Home Assistant를 허용하지 않습니다. 새 페어링 코드가 필요합니다."
+      },
+      "reconfigure": {
+        "title": "주소 변경",
+        "data": {
+          "host": "주소"
+        },
+        "data_description": {
+          "host": "예: 192.168.1.20"
+        }
+      }
+    },
+    "error": {
+      "bad_code": "코드가 틀렸거나 더 이상 유효하지 않습니다. HyperVisu에서 새 코드를 요청하세요.",
+      "bridge_off": "이 HyperVisu 서버에서 Home Assistant 브리지가 꺼져 있습니다.",
+      "cannot_connect": "이 주소에서 서버가 응답하지 않습니다.",
+      "not_hypervisu": "이 주소는 HyperVisu 서버의 주소가 아닙니다.",
+      "server_too_old": "이 HyperVisu 서버는 Home Assistant와 함께 사용하기 전에 업데이트해야 합니다.",
+      "too_many_tries": "시도 횟수가 너무 많습니다. 1분간 기다리세요.",
+      "wrong_server": "이 주소에서 다른 HyperVisu 서버가 응답합니다.",
+      "unknown": "예기치 않은 오류"
+    },
+    "abort": {
+      "already_configured": "이 HyperVisu 서버는 이미 설정되어 있습니다.",
+      "already_in_progress": "이 HyperVisu 서버는 이미 설정 중입니다.",
+      "cannot_connect": "서버가 응답하지 않습니다.",
+      "not_hypervisu": "HyperVisu 서버가 아닙니다.",
+      "reauth_successful": "Home Assistant가 다시 페어링되었습니다.",
+      "reconfigure_successful": "주소가 변경되었습니다.",
+      "wrong_server": "이 주소에서 다른 HyperVisu 서버가 응답합니다."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "충전 중"
+      },
+      "connected": {
+        "name": "차량 연결됨"
+      },
+      "error": {
+        "name": "고장"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "쾌적",
+              "standby": "대기",
+              "night": "야간"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "자동",
+              "boost": "부스트"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "충전 전류"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "전력"
+      },
+      "energy": {
+        "name": "에너지"
+      },
+      "energy_exported": {
+        "name": "내보낸 에너지"
+      },
+      "state_of_charge": {
+        "name": "충전 상태"
+      },
+      "flow": {
+        "name": "유량"
+      },
+      "volume": {
+        "name": "부피"
+      },
+      "charging_current": {
+        "name": "충전 전류"
+      },
+      "last_charge_energy": {
+        "name": "마지막 충전 에너지"
+      },
+      "last_charge_duration": {
+        "name": "마지막 충전 시간"
+      }
+    }
+  },
+  "exceptions": {
+    "bad_code": {
+      "message": "{device}: 잘못된 코드입니다."
+    },
+    "cannot_connect": {
+      "message": "{device}: HyperVisu 서버가 연결되어 있지 않습니다."
+    },
+    "code_required": {
+      "message": "{device}: 경보 코드가 필요합니다."
+    },
+    "failed": {
+      "message": "{device}: 명령이 실패했습니다."
+    },
+    "no_answer": {
+      "message": "{device}: HyperVisu 서버가 제시간에 응답하지 않았습니다."
+    },
+    "not_authorized": {
+      "message": "HyperVisu 서버가 더 이상 이 Home Assistant를 허용하지 않습니다."
+    },
+    "not_supported": {
+      "message": "{device}에서는 할 수 없는 작업입니다."
+    },
+    "out_of_range": {
+      "message": "{device}: 값이 허용 범위를 벗어났습니다."
+    },
+    "server_not_ready": {
+      "message": "HyperVisu 서버가 응답하지 않습니다."
+    },
+    "unknown_device": {
+      "message": "{device}이(가) HyperVisu에 더 이상 없습니다."
+    },
+    "unreachable": {
+      "message": "{device}이(가) 응답하지 않습니다."
+    },
+    "unsupported_version": {
+      "message": "이 통합과 HyperVisu 서버가 서로 호환되지 않습니다. 둘 다 업데이트하세요."
+    }
+  },
+  "issues": {
+    "unsupported_version": {
+      "title": "{name}와(과) 이 통합이 맞지 않습니다",
+      "description": "HyperVisu 서버(버전 {version})와 HyperVisu 통합이 서로 호환되지 않아 기기를 사용할 수 없습니다. HyperVisu 서버와 통합을 업데이트하세요. 연결되면 이 메시지는 사라집니다."
+    }
+  }
+}

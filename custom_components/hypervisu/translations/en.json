@@ -5,14 +5,22 @@
       "user": {
         "title": "Connect to HyperVisu",
         "description": "Enter the address of your HyperVisu server on the local network.",
-        "data": { "host": "Address" },
-        "data_description": { "host": "For example 192.168.1.20" }
+        "data": {
+          "host": "Address"
+        },
+        "data_description": {
+          "host": "For example 192.168.1.20"
+        }
       },
       "pair": {
         "title": "Pair with {name}",
         "description": "In the HyperVisu admin panel, switch on the Home Assistant bridge and ask for a pairing code, then enter the code here.\n\nServer: {serial}",
-        "data": { "code": "Pairing code" },
-        "data_description": { "code": "8 digits, valid for 10 minutes" }
+        "data": {
+          "code": "Pairing code"
+        },
+        "data_description": {
+          "code": "8 digits, valid for 10 minutes"
+        }
       },
       "reauth_confirm": {
         "title": "Pair again with {name}",
@@ -20,8 +28,12 @@
       },
       "reconfigure": {
         "title": "Change the address",
-        "data": { "host": "Address" },
-        "data_description": { "host": "For example 192.168.1.20" }
+        "data": {
+          "host": "Address"
+        },
+        "data_description": {
+          "host": "For example 192.168.1.20"
+        }
       }
     },
     "error": {
@@ -44,16 +56,120 @@
       "wrong_server": "Another HyperVisu server answers at this address."
     }
   },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Charging"
+      },
+      "connected": {
+        "name": "Car connected"
+      },
+      "error": {
+        "name": "Fault"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "Comfort",
+              "standby": "Standby",
+              "night": "Night"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automatic",
+              "boost": "Boost"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Charging current"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "Power"
+      },
+      "energy": {
+        "name": "Energy"
+      },
+      "energy_exported": {
+        "name": "Exported energy"
+      },
+      "state_of_charge": {
+        "name": "State of charge"
+      },
+      "flow": {
+        "name": "Flow"
+      },
+      "volume": {
+        "name": "Volume"
+      },
+      "charging_current": {
+        "name": "Charging current"
+      },
+      "last_charge_energy": {
+        "name": "Last charge energy"
+      },
+      "last_charge_duration": {
+        "name": "Last charge duration"
+      }
+    }
+  },
   "exceptions": {
-    "cannot_connect": { "message": "{device}: the HyperVisu server is not connected." },
-    "failed": { "message": "{device}: the command failed." },
-    "no_answer": { "message": "{device}: the HyperVisu server did not answer in time." },
-    "not_authorized": { "message": "The HyperVisu server no longer accepts this Home Assistant." },
-    "not_supported": { "message": "{device} cannot do this." },
-    "out_of_range": { "message": "{device}: this value is outside its limits." },
-    "server_not_ready": { "message": "The HyperVisu server does not answer." },
-    "unknown_device": { "message": "{device} no longer exists in HyperVisu." },
-    "unreachable": { "message": "{device} does not respond." },
-    "unsupported_version": { "message": "This integration and the HyperVisu server do not understand each other. Update both." }
+    "bad_code": {
+      "message": "{device}: wrong code."
+    },
+    "cannot_connect": {
+      "message": "{device}: the HyperVisu server is not connected."
+    },
+    "code_required": {
+      "message": "{device}: this needs the alarm code."
+    },
+    "failed": {
+      "message": "{device}: the command failed."
+    },
+    "no_answer": {
+      "message": "{device}: the HyperVisu server did not answer in time."
+    },
+    "not_authorized": {
+      "message": "The HyperVisu server no longer accepts this Home Assistant."
+    },
+    "not_supported": {
+      "message": "{device} cannot do this."
+    },
+    "out_of_range": {
+      "message": "{device}: this value is outside its limits."
+    },
+    "server_not_ready": {
+      "message": "The HyperVisu server does not answer."
+    },
+    "unknown_device": {
+      "message": "{device} no longer exists in HyperVisu."
+    },
+    "unreachable": {
+      "message": "{device} does not respond."
+    },
+    "unsupported_version": {
+      "message": "This integration and the HyperVisu server do not understand each other. Update both."
+    }
+  },
+  "issues": {
+    "unsupported_version": {
+      "title": "{name} and this integration do not match",
+      "description": "The HyperVisu server (version {version}) and the HyperVisu integration do not understand each other, so its devices are unavailable. Update the HyperVisu server and the integration to their latest versions. This message disappears once they are connected."
+    }
   }
 }

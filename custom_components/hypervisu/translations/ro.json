@@ -1,0 +1,175 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Conectare la HyperVisu",
+        "description": "Introduceți adresa serverului HyperVisu din rețeaua locală.",
+        "data": {
+          "host": "Adresă"
+        },
+        "data_description": {
+          "host": "De exemplu 192.168.1.20"
+        }
+      },
+      "pair": {
+        "title": "Asociere cu {name}",
+        "description": "În panoul de administrare HyperVisu, porniți puntea Home Assistant și cereți un cod de asociere, apoi introduceți-l aici.\n\nServer: {serial}",
+        "data": {
+          "code": "Cod de asociere"
+        },
+        "data_description": {
+          "code": "8 cifre, valabil 10 minute"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Asociere din nou cu {name}",
+        "description": "{name} nu mai acceptă acest Home Assistant. Este nevoie de un nou cod de asociere."
+      },
+      "reconfigure": {
+        "title": "Schimbă adresa",
+        "data": {
+          "host": "Adresă"
+        },
+        "data_description": {
+          "host": "De exemplu 192.168.1.20"
+        }
+      }
+    },
+    "error": {
+      "bad_code": "Acest cod este greșit sau nu mai este valabil. Cereți unul nou în HyperVisu.",
+      "bridge_off": "Puntea Home Assistant este oprită pe acest server HyperVisu.",
+      "cannot_connect": "Serverul nu răspunde la această adresă.",
+      "not_hypervisu": "Această adresă nu aparține unui server HyperVisu.",
+      "server_too_old": "Acest server HyperVisu are nevoie de o actualizare înainte de a putea fi folosit cu Home Assistant.",
+      "too_many_tries": "Prea multe încercări. Așteptați un minut.",
+      "wrong_server": "Un alt server HyperVisu răspunde la această adresă.",
+      "unknown": "Eroare neașteptată"
+    },
+    "abort": {
+      "already_configured": "Acest server HyperVisu este deja configurat.",
+      "already_in_progress": "Acest server HyperVisu este deja în curs de configurare.",
+      "cannot_connect": "Serverul nu răspunde.",
+      "not_hypervisu": "Acesta nu este un server HyperVisu.",
+      "reauth_successful": "Home Assistant este din nou asociat.",
+      "reconfigure_successful": "Adresa a fost schimbată.",
+      "wrong_server": "Un alt server HyperVisu răspunde la această adresă."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Se încarcă"
+      },
+      "connected": {
+        "name": "Mașină conectată"
+      },
+      "error": {
+        "name": "Defect"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "Confort",
+              "standby": "Așteptare",
+              "night": "Noapte"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automat",
+              "boost": "Boost"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Curent de încărcare"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "Putere"
+      },
+      "energy": {
+        "name": "Energie"
+      },
+      "energy_exported": {
+        "name": "Energie exportată"
+      },
+      "state_of_charge": {
+        "name": "Stare de încărcare"
+      },
+      "flow": {
+        "name": "Debit"
+      },
+      "volume": {
+        "name": "Volum"
+      },
+      "charging_current": {
+        "name": "Curent de încărcare"
+      },
+      "last_charge_energy": {
+        "name": "Energia ultimei încărcări"
+      },
+      "last_charge_duration": {
+        "name": "Durata ultimei încărcări"
+      }
+    }
+  },
+  "exceptions": {
+    "bad_code": {
+      "message": "{device}: cod greșit."
+    },
+    "cannot_connect": {
+      "message": "{device}: serverul HyperVisu nu este conectat."
+    },
+    "code_required": {
+      "message": "{device}: este nevoie de codul alarmei."
+    },
+    "failed": {
+      "message": "{device}: comanda a eșuat."
+    },
+    "no_answer": {
+      "message": "{device}: serverul HyperVisu nu a răspuns la timp."
+    },
+    "not_authorized": {
+      "message": "Serverul HyperVisu nu mai acceptă acest Home Assistant."
+    },
+    "not_supported": {
+      "message": "{device} nu poate face acest lucru."
+    },
+    "out_of_range": {
+      "message": "{device}: această valoare este în afara limitelor."
+    },
+    "server_not_ready": {
+      "message": "Serverul HyperVisu nu răspunde."
+    },
+    "unknown_device": {
+      "message": "{device} nu mai există în HyperVisu."
+    },
+    "unreachable": {
+      "message": "{device} nu răspunde."
+    },
+    "unsupported_version": {
+      "message": "Această integrare și serverul HyperVisu nu se înțeleg. Actualizați-le pe amândouă."
+    }
+  },
+  "issues": {
+    "unsupported_version": {
+      "title": "{name} și această integrare nu se potrivesc",
+      "description": "Serverul HyperVisu (versiunea {version}) și integrarea HyperVisu nu se înțeleg, așa că dispozitivele sale nu sunt disponibile. Actualizați serverul HyperVisu și integrarea. Acest mesaj dispare după ce se conectează."
+    }
+  }
+}

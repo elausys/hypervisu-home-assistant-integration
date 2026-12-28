@@ -1,0 +1,175 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Σύνδεση με το HyperVisu",
+        "description": "Εισαγάγετε τη διεύθυνση του διακομιστή HyperVisu στο τοπικό δίκτυο.",
+        "data": {
+          "host": "Διεύθυνση"
+        },
+        "data_description": {
+          "host": "Για παράδειγμα 192.168.1.20"
+        }
+      },
+      "pair": {
+        "title": "Σύζευξη με {name}",
+        "description": "Στον πίνακα διαχείρισης του HyperVisu, ενεργοποιήστε τη γέφυρα Home Assistant και ζητήστε κωδικό σύζευξης, και μετά εισαγάγετέ τον εδώ.\n\nΔιακομιστής: {serial}",
+        "data": {
+          "code": "Κωδικός σύζευξης"
+        },
+        "data_description": {
+          "code": "8 ψηφία, ισχύει για 10 λεπτά"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Νέα σύζευξη με {name}",
+        "description": "Το {name} δεν δέχεται πλέον αυτό το Home Assistant. Χρειάζεται νέος κωδικός σύζευξης."
+      },
+      "reconfigure": {
+        "title": "Αλλαγή διεύθυνσης",
+        "data": {
+          "host": "Διεύθυνση"
+        },
+        "data_description": {
+          "host": "Για παράδειγμα 192.168.1.20"
+        }
+      }
+    },
+    "error": {
+      "bad_code": "Ο κωδικός είναι λάθος ή δεν ισχύει πλέον. Ζητήστε νέο στο HyperVisu.",
+      "bridge_off": "Η γέφυρα Home Assistant είναι απενεργοποιημένη σε αυτόν τον διακομιστή HyperVisu.",
+      "cannot_connect": "Ο διακομιστής δεν απαντά σε αυτή τη διεύθυνση.",
+      "not_hypervisu": "Αυτή η διεύθυνση δεν ανήκει σε διακομιστή HyperVisu.",
+      "server_too_old": "Αυτός ο διακομιστής HyperVisu χρειάζεται ενημέρωση πριν χρησιμοποιηθεί με το Home Assistant.",
+      "too_many_tries": "Πάρα πολλές προσπάθειες. Περιμένετε ένα λεπτό.",
+      "wrong_server": "Ένας άλλος διακομιστής HyperVisu απαντά σε αυτή τη διεύθυνση.",
+      "unknown": "Απρόσμενο σφάλμα"
+    },
+    "abort": {
+      "already_configured": "Αυτός ο διακομιστής HyperVisu έχει ήδη ρυθμιστεί.",
+      "already_in_progress": "Αυτός ο διακομιστής HyperVisu ρυθμίζεται ήδη.",
+      "cannot_connect": "Ο διακομιστής δεν απαντά.",
+      "not_hypervisu": "Αυτός δεν είναι διακομιστής HyperVisu.",
+      "reauth_successful": "Το Home Assistant συζεύχθηκε ξανά.",
+      "reconfigure_successful": "Η διεύθυνση άλλαξε.",
+      "wrong_server": "Ένας άλλος διακομιστής HyperVisu απαντά σε αυτή τη διεύθυνση."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Φορτίζει"
+      },
+      "connected": {
+        "name": "Αυτοκίνητο συνδεδεμένο"
+      },
+      "error": {
+        "name": "Βλάβη"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "Άνεση",
+              "standby": "Αναμονή",
+              "night": "Νύχτα"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Αυτόματο",
+              "boost": "Boost"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Ρεύμα φόρτισης"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "Ισχύς"
+      },
+      "energy": {
+        "name": "Ενέργεια"
+      },
+      "energy_exported": {
+        "name": "Εξαγόμενη ενέργεια"
+      },
+      "state_of_charge": {
+        "name": "Κατάσταση φόρτισης"
+      },
+      "flow": {
+        "name": "Παροχή"
+      },
+      "volume": {
+        "name": "Όγκος"
+      },
+      "charging_current": {
+        "name": "Ρεύμα φόρτισης"
+      },
+      "last_charge_energy": {
+        "name": "Ενέργεια τελευταίας φόρτισης"
+      },
+      "last_charge_duration": {
+        "name": "Διάρκεια τελευταίας φόρτισης"
+      }
+    }
+  },
+  "exceptions": {
+    "bad_code": {
+      "message": "{device}: λάθος κωδικός."
+    },
+    "cannot_connect": {
+      "message": "{device}: ο διακομιστής HyperVisu δεν είναι συνδεδεμένος."
+    },
+    "code_required": {
+      "message": "{device}: χρειάζεται ο κωδικός του συναγερμού."
+    },
+    "failed": {
+      "message": "{device}: η εντολή απέτυχε."
+    },
+    "no_answer": {
+      "message": "{device}: ο διακομιστής HyperVisu δεν απάντησε εγκαίρως."
+    },
+    "not_authorized": {
+      "message": "Ο διακομιστής HyperVisu δεν δέχεται πλέον αυτό το Home Assistant."
+    },
+    "not_supported": {
+      "message": "Το {device} δεν μπορεί να το κάνει αυτό."
+    },
+    "out_of_range": {
+      "message": "{device}: η τιμή είναι εκτός ορίων."
+    },
+    "server_not_ready": {
+      "message": "Ο διακομιστής HyperVisu δεν απαντά."
+    },
+    "unknown_device": {
+      "message": "Το {device} δεν υπάρχει πλέον στο HyperVisu."
+    },
+    "unreachable": {
+      "message": "Το {device} δεν ανταποκρίνεται."
+    },
+    "unsupported_version": {
+      "message": "Αυτή η ενσωμάτωση και ο διακομιστής HyperVisu δεν συνεννοούνται. Ενημερώστε και τα δύο."
+    }
+  },
+  "issues": {
+    "unsupported_version": {
+      "title": "Το {name} και αυτή η ενσωμάτωση δεν ταιριάζουν",
+      "description": "Ο διακομιστής HyperVisu (έκδοση {version}) και η ενσωμάτωση HyperVisu δεν συνεννοούνται, οπότε οι συσκευές του δεν είναι διαθέσιμες. Ενημερώστε τον διακομιστή HyperVisu και την ενσωμάτωση. Το μήνυμα εξαφανίζεται μόλις συνδεθούν."
+    }
+  }
+}

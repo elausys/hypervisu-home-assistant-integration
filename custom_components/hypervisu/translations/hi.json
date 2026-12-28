@@ -1,0 +1,175 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "HyperVisu से कनेक्ट करें",
+        "description": "स्थानीय नेटवर्क पर अपने HyperVisu सर्वर का पता दर्ज करें।",
+        "data": {
+          "host": "पता"
+        },
+        "data_description": {
+          "host": "उदाहरण के लिए 192.168.1.20"
+        }
+      },
+      "pair": {
+        "title": "{name} के साथ पेयर करें",
+        "description": "HyperVisu एडमिन पैनल में Home Assistant ब्रिज चालू करें और पेयरिंग कोड माँगें, फिर उसे यहाँ दर्ज करें।\n\nसर्वर: {serial}",
+        "data": {
+          "code": "पेयरिंग कोड"
+        },
+        "data_description": {
+          "code": "8 अंक, 10 मिनट तक मान्य"
+        }
+      },
+      "reauth_confirm": {
+        "title": "{name} के साथ फिर से पेयर करें",
+        "description": "{name} अब इस Home Assistant को स्वीकार नहीं करता। नया पेयरिंग कोड चाहिए।"
+      },
+      "reconfigure": {
+        "title": "पता बदलें",
+        "data": {
+          "host": "पता"
+        },
+        "data_description": {
+          "host": "उदाहरण के लिए 192.168.1.20"
+        }
+      }
+    },
+    "error": {
+      "bad_code": "यह कोड गलत है या अब मान्य नहीं है। HyperVisu में नया कोड माँगें।",
+      "bridge_off": "इस HyperVisu सर्वर पर Home Assistant ब्रिज बंद है।",
+      "cannot_connect": "इस पते पर सर्वर जवाब नहीं देता।",
+      "not_hypervisu": "यह पता किसी HyperVisu सर्वर का नहीं है।",
+      "server_too_old": "Home Assistant के साथ उपयोग से पहले इस HyperVisu सर्वर को अपडेट करना होगा।",
+      "too_many_tries": "बहुत अधिक प्रयास। एक मिनट रुकें।",
+      "wrong_server": "इस पते पर कोई दूसरा HyperVisu सर्वर जवाब देता है।",
+      "unknown": "अनपेक्षित त्रुटि"
+    },
+    "abort": {
+      "already_configured": "यह HyperVisu सर्वर पहले से सेट है।",
+      "already_in_progress": "यह HyperVisu सर्वर पहले से सेट किया जा रहा है।",
+      "cannot_connect": "सर्वर जवाब नहीं देता।",
+      "not_hypervisu": "यह HyperVisu सर्वर नहीं है।",
+      "reauth_successful": "Home Assistant फिर से पेयर हो गया।",
+      "reconfigure_successful": "पता बदल दिया गया।",
+      "wrong_server": "इस पते पर कोई दूसरा HyperVisu सर्वर जवाब देता है।"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "चार्ज हो रही है"
+      },
+      "connected": {
+        "name": "कार जुड़ी है"
+      },
+      "error": {
+        "name": "खराबी"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "आराम",
+              "standby": "स्टैंडबाय",
+              "night": "रात"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "स्वचालित",
+              "boost": "बूस्ट"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "चार्जिंग करंट"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "पावर"
+      },
+      "energy": {
+        "name": "ऊर्जा"
+      },
+      "energy_exported": {
+        "name": "निर्यात की गई ऊर्जा"
+      },
+      "state_of_charge": {
+        "name": "चार्ज स्तर"
+      },
+      "flow": {
+        "name": "प्रवाह"
+      },
+      "volume": {
+        "name": "आयतन"
+      },
+      "charging_current": {
+        "name": "चार्जिंग करंट"
+      },
+      "last_charge_energy": {
+        "name": "पिछली चार्जिंग की ऊर्जा"
+      },
+      "last_charge_duration": {
+        "name": "पिछली चार्जिंग की अवधि"
+      }
+    }
+  },
+  "exceptions": {
+    "bad_code": {
+      "message": "{device}: गलत कोड।"
+    },
+    "cannot_connect": {
+      "message": "{device}: HyperVisu सर्वर कनेक्ट नहीं है।"
+    },
+    "code_required": {
+      "message": "{device}: इसके लिए अलार्म कोड चाहिए।"
+    },
+    "failed": {
+      "message": "{device}: कमांड विफल रहा।"
+    },
+    "no_answer": {
+      "message": "{device}: HyperVisu सर्वर ने समय पर जवाब नहीं दिया।"
+    },
+    "not_authorized": {
+      "message": "HyperVisu सर्वर अब इस Home Assistant को स्वीकार नहीं करता।"
+    },
+    "not_supported": {
+      "message": "{device} यह नहीं कर सकता।"
+    },
+    "out_of_range": {
+      "message": "{device}: यह मान सीमा से बाहर है।"
+    },
+    "server_not_ready": {
+      "message": "HyperVisu सर्वर जवाब नहीं देता।"
+    },
+    "unknown_device": {
+      "message": "{device} अब HyperVisu में मौजूद नहीं है।"
+    },
+    "unreachable": {
+      "message": "{device} प्रतिक्रिया नहीं देता।"
+    },
+    "unsupported_version": {
+      "message": "यह इंटीग्रेशन और HyperVisu सर्वर एक-दूसरे को नहीं समझते। दोनों को अपडेट करें।"
+    }
+  },
+  "issues": {
+    "unsupported_version": {
+      "title": "{name} और यह इंटीग्रेशन मेल नहीं खाते",
+      "description": "HyperVisu सर्वर (संस्करण {version}) और HyperVisu इंटीग्रेशन एक-दूसरे को नहीं समझते, इसलिए इसके डिवाइस उपलब्ध नहीं हैं। HyperVisu सर्वर और इंटीग्रेशन को अपडेट करें। कनेक्ट होते ही यह संदेश हट जाएगा।"
+    }
+  }
+}

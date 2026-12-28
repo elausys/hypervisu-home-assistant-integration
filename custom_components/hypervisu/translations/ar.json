@@ -1,0 +1,175 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "الاتصال بـ HyperVisu",
+        "description": "أدخل عنوان خادم HyperVisu على الشبكة المحلية.",
+        "data": {
+          "host": "العنوان"
+        },
+        "data_description": {
+          "host": "على سبيل المثال 192.168.1.20"
+        }
+      },
+      "pair": {
+        "title": "الاقتران مع {name}",
+        "description": "في لوحة إدارة HyperVisu، شغّل جسر Home Assistant واطلب رمز اقتران، ثم أدخله هنا.\n\nالخادم: {serial}",
+        "data": {
+          "code": "رمز الاقتران"
+        },
+        "data_description": {
+          "code": "8 أرقام، صالح لمدة 10 دقائق"
+        }
+      },
+      "reauth_confirm": {
+        "title": "الاقتران مجددًا مع {name}",
+        "description": "لم يعد {name} يقبل Home Assistant هذا. يلزم رمز اقتران جديد."
+      },
+      "reconfigure": {
+        "title": "تغيير العنوان",
+        "data": {
+          "host": "العنوان"
+        },
+        "data_description": {
+          "host": "على سبيل المثال 192.168.1.20"
+        }
+      }
+    },
+    "error": {
+      "bad_code": "هذا الرمز خاطئ أو لم يعد صالحًا. اطلب رمزًا جديدًا في HyperVisu.",
+      "bridge_off": "جسر Home Assistant متوقف على خادم HyperVisu هذا.",
+      "cannot_connect": "الخادم لا يجيب على هذا العنوان.",
+      "not_hypervisu": "هذا العنوان لا يخص خادم HyperVisu.",
+      "server_too_old": "يحتاج خادم HyperVisu هذا إلى تحديث قبل استخدامه مع Home Assistant.",
+      "too_many_tries": "محاولات كثيرة جدًا. انتظر دقيقة.",
+      "wrong_server": "يجيب خادم HyperVisu آخر على هذا العنوان.",
+      "unknown": "خطأ غير متوقع"
+    },
+    "abort": {
+      "already_configured": "تم إعداد خادم HyperVisu هذا من قبل.",
+      "already_in_progress": "يجري إعداد خادم HyperVisu هذا بالفعل.",
+      "cannot_connect": "الخادم لا يجيب.",
+      "not_hypervisu": "هذا ليس خادم HyperVisu.",
+      "reauth_successful": "تم اقتران Home Assistant مجددًا.",
+      "reconfigure_successful": "تم تغيير العنوان.",
+      "wrong_server": "يجيب خادم HyperVisu آخر على هذا العنوان."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "يشحن"
+      },
+      "connected": {
+        "name": "السيارة موصولة"
+      },
+      "error": {
+        "name": "عطل"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "راحة",
+              "standby": "استعداد",
+              "night": "ليل"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "تلقائي",
+              "boost": "تعزيز"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "تيار الشحن"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "القدرة"
+      },
+      "energy": {
+        "name": "الطاقة"
+      },
+      "energy_exported": {
+        "name": "الطاقة المصدَّرة"
+      },
+      "state_of_charge": {
+        "name": "مستوى الشحن"
+      },
+      "flow": {
+        "name": "التدفق"
+      },
+      "volume": {
+        "name": "الحجم"
+      },
+      "charging_current": {
+        "name": "تيار الشحن"
+      },
+      "last_charge_energy": {
+        "name": "طاقة آخر شحن"
+      },
+      "last_charge_duration": {
+        "name": "مدة آخر شحن"
+      }
+    }
+  },
+  "exceptions": {
+    "bad_code": {
+      "message": "{device}: رمز خاطئ."
+    },
+    "cannot_connect": {
+      "message": "{device}: خادم HyperVisu غير متصل."
+    },
+    "code_required": {
+      "message": "{device}: يلزم رمز الإنذار."
+    },
+    "failed": {
+      "message": "{device}: فشل الأمر."
+    },
+    "no_answer": {
+      "message": "{device}: لم يجب خادم HyperVisu في الوقت المناسب."
+    },
+    "not_authorized": {
+      "message": "لم يعد خادم HyperVisu يقبل Home Assistant هذا."
+    },
+    "not_supported": {
+      "message": "لا يستطيع {device} فعل ذلك."
+    },
+    "out_of_range": {
+      "message": "{device}: هذه القيمة خارج الحدود."
+    },
+    "server_not_ready": {
+      "message": "خادم HyperVisu لا يجيب."
+    },
+    "unknown_device": {
+      "message": "لم يعد {device} موجودًا في HyperVisu."
+    },
+    "unreachable": {
+      "message": "{device} لا يستجيب."
+    },
+    "unsupported_version": {
+      "message": "هذا التكامل وخادم HyperVisu لا يتفاهمان. حدّث كليهما."
+    }
+  },
+  "issues": {
+    "unsupported_version": {
+      "title": "{name} وهذا التكامل غير متوافقين",
+      "description": "خادم HyperVisu (الإصدار {version}) وتكامل HyperVisu لا يتفاهمان، لذلك أجهزته غير متاحة. حدّث خادم HyperVisu والتكامل. تختفي هذه الرسالة عند اتصالهما."
+    }
+  }
+}

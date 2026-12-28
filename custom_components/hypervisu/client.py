@@ -242,18 +242,19 @@ class HyperVisuClient:
                     answer.set_exception(HyperVisuError("cannot_connect"))
             self._answers.clear()
 
-    async def async_command(self, device_id: str, capability: str, value: Any) -> None:
+    async def async_command(self, device_id: str, capability: str, value: Any, code: str | None = None) -> None:
         """Send a command and wait until the server has carried it out."""
         if self._ws is None or self._ws.closed:
             raise HyperVisuError("cannot_connect")
         number = next(self._numbers)
         answer: asyncio.Future[dict[str, Any]] = asyncio.get_running_loop().create_future()
         self._answers[number] = answer
+        message = {"type": "command", "n": number, "id": device_id, "capability": capability, "op": "set", "value": value}
+        if code is not None:
+            message["code"] = code
         try:
             async with asyncio.timeout(COMMAND_TIMEOUT):
-                await self._ws.send_json(
-                    {"type": "command", "n": number, "id": device_id, "capability": capability, "op": "set", "value": value}
-                )
+                await self._ws.send_json(message)
                 result = await answer
         except (TimeoutError, aiohttp.ClientError, ConnectionError) as err:
             raise HyperVisuError("no_answer") from err

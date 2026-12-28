@@ -10,7 +10,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .client import HyperVisuClient, HyperVisuError, NotAuthorized
@@ -23,10 +23,10 @@ type HyperVisuConfigEntry = ConfigEntry[HyperVisuHub]
 type Factory = Callable[["HyperVisuHub", "Device"], list["HyperVisuEntity"]]
 
 RETRY_FIRST = 2
-RETRY_MAX = 60
+RETRY_MAX = 30
 
 # Reasons that have their own message; any other one is shown as "failed".
-COMMAND_ERRORS = {"cannot_connect", "no_answer", "unreachable", "out_of_range", "not_supported", "unknown_device"}
+COMMAND_ERRORS = {"cannot_connect", "no_answer", "unreachable", "out_of_range", "not_supported", "unknown_device", "code_required", "bad_code"}
 
 
 @dataclass(frozen=True)
@@ -58,6 +58,24 @@ class Device:
             other.category,
             other.capabilities,
             other.attributes,
+        )
+
+
+@callback
+def async_report_version(hass: HomeAssistant, entry: HyperVisuConfigEntry, error: HyperVisuError | None = None) -> None:
+    """Show under Repairs that the server and the integration do not match, until they do."""
+    issue_id = f"unsupported_version_{entry.entry_id}"
+    if error is None:
+        ir.async_delete_issue(hass, DOMAIN, issue_id)
+    elif error.code == "unsupported_version":
+        ir.async_create_issue(
+            hass,
+            DOMAIN,
+            issue_id,
+            is_fixable=False,
+            severity=ir.IssueSeverity.ERROR,
+            translation_key="unsupported_version",
+            translation_placeholders={"name": entry.title, "version": str(error.details.get("server") or "?")},
         )
 
 
@@ -98,6 +116,7 @@ class HyperVisuHub:
         self._set_all(welcome, devices, states)
 
     def _set_all(self, welcome: dict[str, Any], devices: list[dict[str, Any]], states: dict[str, dict[str, Any]]) -> None:
+        async_report_version(self.hass, self.entry)
         self.server_version = welcome.get("version") or ""
         self.devices = {data["id"]: Device.from_message(data) for data in devices}
         self.states = states
@@ -134,6 +153,7 @@ class HyperVisuHub:
                     LOGGER.info("Connection to HyperVisu %s lost", self.serial)
                 else:
                     LOGGER.debug("HyperVisu %s does not answer: %s", self.serial, err.code)
+                async_report_version(self.hass, self.entry, err)
                 self._set_disconnected()
             except Exception:  # noqa: BLE001
                 LOGGER.exception("Unexpected error on the connection to HyperVisu %s", self.serial)
@@ -229,16 +249,16 @@ class HyperVisuHub:
                 continue
             device = next((shown[identifier] for identifier in entry.identifiers if identifier in shown), None)
             if device is None:
-                devices.async_update_device(entry.id, remove_config_entry_id=self.entry.entry_id)
+                devices.async_remove_device(entry.id)
             elif entry.name != device.name:
                 devices.async_update_device(entry.id, name=device.name)
 
     # ------------------------------------------------------------- commands
 
-    async def async_command(self, device_id: str, capability: str, value: Any) -> None:
+    async def async_command(self, device_id: str, capability: str, value: Any, code: str | None = None) -> None:
         """Carry out a command, or tell the user why it failed."""
         try:
-            await self._client.async_command(device_id, capability, value)
+            await self._client.async_command(device_id, capability, value, code)
         except HyperVisuError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,

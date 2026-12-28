@@ -1,0 +1,175 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Ligar ao HyperVisu",
+        "description": "Introduza o endereço do seu servidor HyperVisu na rede local.",
+        "data": {
+          "host": "Endereço"
+        },
+        "data_description": {
+          "host": "Por exemplo 192.168.1.20"
+        }
+      },
+      "pair": {
+        "title": "Emparelhar com {name}",
+        "description": "No painel de administração do HyperVisu, ligue a ponte Home Assistant e peça um código de emparelhamento; depois introduza-o aqui.\n\nServidor: {serial}",
+        "data": {
+          "code": "Código de emparelhamento"
+        },
+        "data_description": {
+          "code": "8 algarismos, válido durante 10 minutos"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Emparelhar de novo com {name}",
+        "description": "{name} já não aceita este Home Assistant. É necessário um novo código de emparelhamento."
+      },
+      "reconfigure": {
+        "title": "Alterar o endereço",
+        "data": {
+          "host": "Endereço"
+        },
+        "data_description": {
+          "host": "Por exemplo 192.168.1.20"
+        }
+      }
+    },
+    "error": {
+      "bad_code": "Este código está errado ou já não é válido. Peça um novo no HyperVisu.",
+      "bridge_off": "A ponte Home Assistant está desligada neste servidor HyperVisu.",
+      "cannot_connect": "O servidor não responde neste endereço.",
+      "not_hypervisu": "Este endereço não pertence a um servidor HyperVisu.",
+      "server_too_old": "Este servidor HyperVisu precisa de uma atualização antes de poder ser usado com o Home Assistant.",
+      "too_many_tries": "Demasiadas tentativas. Aguarde um minuto.",
+      "wrong_server": "Outro servidor HyperVisu responde neste endereço.",
+      "unknown": "Erro inesperado"
+    },
+    "abort": {
+      "already_configured": "Este servidor HyperVisu já está configurado.",
+      "already_in_progress": "Este servidor HyperVisu já está a ser configurado.",
+      "cannot_connect": "O servidor não responde.",
+      "not_hypervisu": "Este não é um servidor HyperVisu.",
+      "reauth_successful": "O Home Assistant está de novo emparelhado.",
+      "reconfigure_successful": "O endereço foi alterado.",
+      "wrong_server": "Outro servidor HyperVisu responde neste endereço."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "A carregar"
+      },
+      "connected": {
+        "name": "Carro ligado"
+      },
+      "error": {
+        "name": "Avaria"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "Conforto",
+              "standby": "Espera",
+              "night": "Noite"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automático",
+              "boost": "Boost"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Corrente de carregamento"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "Potência"
+      },
+      "energy": {
+        "name": "Energia"
+      },
+      "energy_exported": {
+        "name": "Energia exportada"
+      },
+      "state_of_charge": {
+        "name": "Estado de carga"
+      },
+      "flow": {
+        "name": "Caudal"
+      },
+      "volume": {
+        "name": "Volume"
+      },
+      "charging_current": {
+        "name": "Corrente de carregamento"
+      },
+      "last_charge_energy": {
+        "name": "Energia do último carregamento"
+      },
+      "last_charge_duration": {
+        "name": "Duração do último carregamento"
+      }
+    }
+  },
+  "exceptions": {
+    "bad_code": {
+      "message": "{device}: código errado."
+    },
+    "cannot_connect": {
+      "message": "{device}: o servidor HyperVisu não está ligado."
+    },
+    "code_required": {
+      "message": "{device}: é necessário o código do alarme."
+    },
+    "failed": {
+      "message": "{device}: o comando falhou."
+    },
+    "no_answer": {
+      "message": "{device}: o servidor HyperVisu não respondeu a tempo."
+    },
+    "not_authorized": {
+      "message": "O servidor HyperVisu já não aceita este Home Assistant."
+    },
+    "not_supported": {
+      "message": "{device} não consegue fazer isto."
+    },
+    "out_of_range": {
+      "message": "{device}: este valor está fora dos limites."
+    },
+    "server_not_ready": {
+      "message": "O servidor HyperVisu não responde."
+    },
+    "unknown_device": {
+      "message": "{device} já não existe no HyperVisu."
+    },
+    "unreachable": {
+      "message": "{device} não responde."
+    },
+    "unsupported_version": {
+      "message": "Esta integração e o servidor HyperVisu não se entendem. Atualize ambos."
+    }
+  },
+  "issues": {
+    "unsupported_version": {
+      "title": "{name} e esta integração não são compatíveis",
+      "description": "O servidor HyperVisu (versão {version}) e a integração HyperVisu não se entendem, por isso os seus dispositivos estão indisponíveis. Atualize o servidor HyperVisu e a integração. Esta mensagem desaparece quando estiverem ligados."
+    }
+  }
+}
