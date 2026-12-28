@@ -51,8 +51,9 @@ class HyperVisuConfigFlow(ConfigFlow, domain=DOMAIN):
         if discovery_info.properties.get("product") != "hypervisu" or not serial:
             return self.async_abort(reason="not_hypervisu")
         await self.async_set_unique_id(serial)
-        # On the server's own Home Assistant, the first address can be one of Docker's.
-        for address in sorted(discovery_info.ip_addresses, key=lambda ip: ip.version):
+        # On the server's own Home Assistant, the first address can be one of Docker's. A fallback
+        # address (169.254…, fe80…) answers too, but it can change or stop working: only as a last resort.
+        for address in sorted(discovery_info.ip_addresses, key=lambda ip: (ip.is_link_local, ip.version)):
             try:
                 identity = await self._identify(str(address))
             except HyperVisuError:

@@ -28,7 +28,7 @@ class HyperVisuEntity(Entity):
         self._attr_device_info = DeviceInfo(
             identifiers={hub.identifier(device.id)},
             manufacturer=MANUFACTURER,
-            model=f"HyperVisu {device.category}",
+            model=f"HyperVisu {device.category.replace('_', ' ')}",
             name=device.name,
             suggested_area=device.room,
             via_device_id=hub.device_id,
