@@ -55,7 +55,9 @@ class HyperVisuEntity(Entity):
         if self.hass and self.platform:
             self.async_write_ha_state()
 
-    async def _command(self, capability: str, value: Any, code: str | None = None) -> None:
+    async def _command(
+        self, capability: str, value: Any, code: str | None = None
+    ) -> None:
         await self.hub.async_command(self.device.id, capability, value, code)
 
 
@@ -74,22 +76,23 @@ class HyperVisuPart(HyperVisuEntity):
 
     @override
     def _set_name(self) -> None:
+        self._attr_translation_key = self.role
         if self.part.get("main"):
             self._attr_name = None
-        else:
-            self._attr_translation_key = self.role
 
     @property
-    def value(self) -> Any:
+    def part_value(self) -> Any:
         """The last value received."""
         return self.values.get(self.role)
 
 
 def parts(device: Device, kind: str) -> list[dict[str, Any]]:
     """The parts of a device that belong to one platform."""
-    return [part for part in device.attributes.get("parts") or () if part["kind"] == kind]
+    return [
+        part for part in device.attributes.get("parts") or () if part["kind"] == kind
+    ]
 
 
 def known_class[T: StrEnum](classes: type[T], name: str | None) -> T | None:
     """A class this version of Home Assistant knows, or none."""
-    return classes(name) if name in classes else None
+    return classes(name) if name is not None and name in classes else None

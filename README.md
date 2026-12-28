@@ -1,57 +1,82 @@
 # HyperVisu for Home Assistant
 
-Control the devices of a HyperVisu server from Home Assistant, as standard entities: in dashboards,
-automations, scenes and voice assistants.
+> Control the devices of a HyperVisu server from Home Assistant, as standard entities.
 
-## What you get
+[![Marketplace](https://img.shields.io/badge/HA%20Marketplace-integration-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-41BDF5.svg)
+[![Validate](https://github.com/elausys/hypervisu-home-assistant-integration/actions/workflows/validate.yml/badge.svg)](https://github.com/elausys/hypervisu-home-assistant-integration/actions/workflows/validate.yml)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
+
+[HyperVisu](https://elausys.com/en/hypervisu) by Elausys visualises and controls homes and buildings on KNX,
+Modbus, BACnet, MQTT and other systems. This integration brings its devices and scenes into Home Assistant:
+in dashboards and automations, and with voice assistants such as Assist. It works over the local network,
+without a cloud account.
+
+## Features
 
 | HyperVisu | Home Assistant |
 |---|---|
-| Light, dimmer, tunable white, RGB | `light` (on/off, brightness, colour temperature, colour) |
-| Switch | `switch` |
-| Shutter, blind | `cover` (open, close, stop, position, slats) |
-| Thermostat, air conditioning | `climate` |
-| Ventilation | `fan` (speeds, automatic, boost) |
-| Audio | `media_player` (volume, mute, play, stop, previous, next, sources) |
-| Scenario, automation that can be started by hand | `scene` |
-| Digital input | `binary_sensor` |
-| Analog input, meter | `sensor` |
-| Analog output | `number` |
-| Push button | `button` |
-| Charging station | `switch` and sensors |
-| Door lock | `lock` |
-| Alarm | `alarm_control_panel` |
+| Light, dimmer, tunable white, RGB | Light |
+| Switch | Switch |
+| Shutter, blind | Cover, with position and slats |
+| Thermostat, air conditioning | Climate |
+| Ventilation | Fan |
+| Audio | Media player |
+| Scenario, automation with a manual trigger | Scene |
+| Inputs, meters | Binary sensor, sensor |
+| Analog output, push button | Number, button |
+| Charging station | Switch, charging current and sensors |
+| Door lock, alarm | Lock, alarm control panel |
 
-Rooms are suggested as areas. Devices that HyperVisu itself got from Home Assistant are left out, and
-so are cameras, video door stations, web views and text inputs.
+- The server is **found by itself**; a code of 8 digits pairs it.
+- Rooms become areas.
+- Changes arrive at once: nothing is polled.
+- New devices appear and removed ones disappear without a restart.
+- Devices that HyperVisu got from Home Assistant are left out, so nothing appears twice.
+- 13 languages.
 
-Door locks and alarms, and the scenes that act on them, are only there when the administrator allows
-them in HyperVisu. The administrator can also leave out or rename each device.
+> [!IMPORTANT]
+> Locks, alarms and the scenes that act on them are only offered when the administrator allows it in
+> HyperVisu. Everybody who can use that Home Assistant can then control them, also by voice.
 
 ## Requirements
 
-- Home Assistant 2026.11 or later, on the HyperVisu server itself or on another machine of the same
-  local network. The connection does not go through the cloud.
-- A HyperVisu server that has the Home Assistant bridge, with this service switched on.
+- Home Assistant 2026.11 or later, on the HyperVisu server itself or on another machine of the same local
+  network.
+- A HyperVisu server with the *Home Assistant bridge*. The set-up tells you when the server needs an update.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-1. Copy `custom_components/hypervisu` into the `custom_components` folder of your Home Assistant
-   configuration, then restart Home Assistant.
-2. Settings > Devices & services: HyperVisu is found by itself. If not, choose *Add integration* >
-   *HyperVisu* and enter the address of the server.
-3. Ask for a pairing code in the HyperVisu admin panel (Services > Home Assistant bridge) and enter it. The code has 8 digits, works once and is valid
-   for 10 minutes.
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=elausys&repository=hypervisu-home-assistant-integration&category=integration)
 
-To withdraw access, unpair Home Assistant on the same page. Home Assistant then asks to pair again.
+Select the button above, or open **Settings → Marketplace → Add from link** and enter
+`elausys/hypervisu-home-assistant-integration`. Then select **Install**.
 
-## Good to know
+By hand: copy `custom_components/hypervisu` into the `custom_components` folder of your Home Assistant
+configuration and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
-- A shutter that does not report its position is shown as *unknown*; opening, closing and stopping work.
-- A device is *unavailable* while HyperVisu has no connection to its protocol.
-- An alarm that needs a code asks for it in Home Assistant. HyperVisu checks the code.
-- After a restart of HyperVisu, the devices come back by themselves after about a minute.
+## Set up
+
+1. In the HyperVisu admin panel, open **Services → Applications → Home Assistant bridge**, switch it on and
+   choose **Pair a Home Assistant**. A code appears.
+2. In Home Assistant, open **Settings → Devices & services** and select **Add** beside the discovered server.
+   If it is not there, use this button and enter its address:
+
+   [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hypervisu)
+3. Enter the code.
+
+On the same HyperVisu page you choose what is offered, and end the access of a Home Assistant.
+
+## Documentation and support
+
+- [Documentation](https://github.com/elausys/hypervisu-home-assistant-integration/blob/main/docs/hypervisu.md): all functions, examples, known
+  limitations, troubleshooting, removal.
+- [Changes](https://github.com/elausys/hypervisu-home-assistant-integration/blob/main/CHANGELOG.md) and [contributing](https://github.com/elausys/hypervisu-home-assistant-integration/blob/main/CONTRIBUTING.md).
+- Questions about HyperVisu itself: [elausys.com](https://elausys.com/en/support). Faults of this integration:
+  [issues](https://github.com/elausys/hypervisu-home-assistant-integration/issues).
 
 ## License
 
-Apache-2.0
+Apache-2.0, see [LICENSE](https://github.com/elausys/hypervisu-home-assistant-integration/blob/main/LICENSE).

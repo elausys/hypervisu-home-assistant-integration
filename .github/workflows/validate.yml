@@ -1,0 +1,68 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  marketplace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version hacs.json allows, and the one of requirements_test.txt.
+        homeassistant: ["2026.11.0", ""]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python 3.14
+      - name: Install
+        run: |
+          if [ -n "$OLDEST" ]; then
+            sed -i "s/^\(pytest-homeassistant.*\)==.*/\1==$OLDEST/" requirements_test.txt
+            grep -F "==$OLDEST" requirements_test.txt
+          fi
+          uv pip install -r requirements_test.txt
+        env:
+          OLDEST: ${{ matrix.homeassistant }}
+      - name: Tests
+        run: uv run --no-project pytest -n auto --cov=custom_components.hypervisu --cov-report=term-missing --cov-report=json
+      - name: Every module above 95 %, the forms at 100 %
+        run: |
+          uv run --no-project python - <<'EOF'
+          import json, sys
+          files = json.load(open("coverage.json"))["files"]
+          low = {
+              name: data["summary"]["percent_covered"]
+              for name, data in files.items()
+              if data["summary"]["percent_covered"] <= 95
+              or (name.endswith("config_flow.py") and data["summary"]["percent_covered"] < 100)
+          }
+          sys.exit(f"Too low: {low}" if low or not files else 0)
+          EOF
+      - name: Types
+        run: uv run --no-project mypy
+      - name: Style
+        run: |
+          uv run --no-project ruff check
+          uv run --no-project ruff format --check

@@ -18,9 +18,15 @@ from .hub import Device, HyperVisuConfigEntry, HyperVisuHub
 PARALLEL_UPDATES = 0
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: HyperVisuConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
     """Add the alarm panels."""
-    entry.runtime_data.async_add_platform(Platform.ALARM_CONTROL_PANEL, _entities, async_add_entities)
+    entry.runtime_data.async_add_platform(
+        Platform.ALARM_CONTROL_PANEL, _entities, async_add_entities
+    )
 
 
 def _entities(hub: HyperVisuHub, device: Device) -> list[HyperVisuEntity]:
@@ -60,7 +66,7 @@ class HyperVisuAlarm(HyperVisuEntity, AlarmControlPanelEntity):
     @override
     def _update(self) -> None:
         super()._update()
-        self._attr_alarm_state = STATES.get(self.values.get("alarm"))
+        self._attr_alarm_state = STATES.get(self.values.get("alarm", ""))
 
     @override
     async def async_alarm_arm_away(self, code: str | None = None) -> None:

@@ -1,0 +1,199 @@
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: >-
+      The integration has no actions of its own; its entities use the standard ones.
+  appropriate-polling:
+    status: done
+    comment: >-
+      Nothing is polled. The server sends every change over one WebSocket (local_push).
+  brands:
+    status: done
+    comment: >-
+      icon.png (256 px) and icon@2x.png (512 px) in brand/, served by Home Assistant itself.
+  common-modules:
+    status: done
+    comment: >-
+      hub.py holds the connection, the devices and the states; entity.py the base entities.
+  config-flow: done
+  config-flow-test-coverage:
+    status: done
+    comment: >-
+      tests/test_config_flow.py covers config_flow.py at 100 %, with the recovery after each error.
+  dependency-transparency:
+    status: exempt
+    comment: >-
+      No dependency. The protocol is in client.py, in this repository.
+  docs-actions:
+    status: exempt
+    comment: >-
+      The integration has no actions of its own.
+  docs-conditions:
+    status: exempt
+    comment: >-
+      The integration has no conditions of its own.
+  docs-high-level-description:
+    status: done
+    comment: >-
+      docs/hypervisu.md, introduction.
+  docs-installation-instructions:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Prerequisites" and "Set up".
+  docs-removal-instructions:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Removing the integration".
+  docs-triggers:
+    status: exempt
+    comment: >-
+      The integration has no triggers of its own.
+  entity-event-setup:
+    status: exempt
+    comment: >-
+      The entities subscribe to nothing; hub.py calls them and the entry closes it.
+  entity-unique-id:
+    status: done
+    comment: >-
+      Serial number of the server, id of the device, role of the entity.
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure:
+    status: done
+    comment: >-
+      The address is asked who it is, then the pairing itself proves the connection.
+  test-before-setup:
+    status: done
+    comment: >-
+      ConfigEntryNotReady, ConfigEntryAuthFailed, or a repair when the versions do not match.
+  unique-config-entry:
+    status: done
+    comment: >-
+      The serial number of the server.
+
+  # Silver
+  action-exceptions:
+    status: done
+    comment: >-
+      ServiceValidationError when what was asked is wrong, HomeAssistantError when it failed.
+  config-entry-unloading: done
+  docs-configuration-parameters:
+    status: exempt
+    comment: >-
+      There is no options flow. What is offered is chosen in HyperVisu.
+  docs-installation-parameters:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Set up".
+  entity-unavailable:
+    status: done
+    comment: >-
+      Without connection to the server, or when the server cannot reach the device.
+  integration-owner:
+    status: done
+    comment: >-
+      The Elausys GitHub account, in "codeowners" of manifest.json.
+  log-when-unavailable:
+    status: done
+    comment: >-
+      hub.py logs the loss once and the return once, at info level.
+  parallel-updates:
+    status: done
+    comment: >-
+      0 on every platform. Nothing is polled, and the server carries out commands side by side.
+  reauthentication-flow: done
+  test-coverage:
+    status: done
+    comment: >-
+      Every module above 95 %; the checks of the repository enforce it.
+
+  # Gold
+  devices: done
+  diagnostics:
+    status: done
+    comment: >-
+      Names, rooms, the address, the token and what is playing are left out.
+  discovery:
+    status: done
+    comment: >-
+      zeroconf, _hypervisu._tcp.
+  discovery-update-info:
+    status: done
+    comment: >-
+      The address of a known server follows its announcement.
+  docs-data-update:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Data updates".
+  docs-examples:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Automation examples".
+  docs-known-limitations:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Known limitations".
+  docs-supported-devices:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Supported devices".
+  docs-supported-functions:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Supported functions".
+  docs-troubleshooting:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Troubleshooting".
+  docs-use-cases:
+    status: done
+    comment: >-
+      docs/hypervisu.md, "Use cases".
+  dynamic-devices:
+    status: done
+    comment: >-
+      A new device in HyperVisu appears without a reload.
+  entity-category:
+    status: done
+    comment: >-
+      The fault of a charging station is a diagnostic entity.
+  entity-device-class:
+    status: done
+    comment: >-
+      The server gives the class; one this Home Assistant does not know is left out.
+  entity-disabled-by-default:
+    status: exempt
+    comment: >-
+      No entity is noisy or rarely used: each stands for an object somebody bound in HyperVisu,
+      where it can be left out.
+  entity-translations: done
+  exception-translations: done
+  icon-translations:
+    status: done
+    comment: >-
+      icons.json, where the domain or the device class gives no fitting icon.
+  reconfiguration-flow: done
+  repair-issues:
+    status: done
+    comment: >-
+      When the server and the integration do not understand each other.
+  stale-devices:
+    status: done
+    comment: >-
+      A device that HyperVisu no longer offers is removed.
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: >-
+      No dependency.
+  inject-websession:
+    status: done
+    comment: >-
+      client.py uses the session of Home Assistant.
+  strict-typing:
+    status: done
+    comment: >-
+      mypy --strict passes and is part of the checks. The .strict-typing file exists only in Home
+      Assistant Core.

@@ -1,0 +1,34 @@
+{
+  "entity": {
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "mdi:sofa",
+              "standby": "mdi:home-export-outline",
+              "night": "mdi:weather-night"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "mdi:fan-auto",
+              "boost": "mdi:fan-plus"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "charge": {
+        "default": "mdi:ev-station"
+      }
+    }
+  }
+}

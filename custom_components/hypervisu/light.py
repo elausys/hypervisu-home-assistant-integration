@@ -2,7 +2,13 @@
 
 from typing import Any, override
 
-from homeassistant.components.light import ATTR_BRIGHTNESS, ATTR_COLOR_TEMP_KELVIN, ATTR_HS_COLOR, ColorMode, LightEntity
+from homeassistant.components.light import (
+    ATTR_BRIGHTNESS,
+    ATTR_COLOR_TEMP_KELVIN,
+    ATTR_HS_COLOR,
+    ColorMode,
+    LightEntity,
+)
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -13,7 +19,11 @@ from .hub import Device, HyperVisuConfigEntry, HyperVisuHub
 PARALLEL_UPDATES = 0
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: HyperVisuConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
     """Add the lights."""
     entry.runtime_data.async_add_platform(Platform.LIGHT, _entities, async_add_entities)
 
@@ -32,7 +42,9 @@ def _color_mode(device: Device) -> ColorMode:
         return ColorMode.HS
     if "color_temperature" in device.capabilities:
         return ColorMode.COLOR_TEMP
-    return ColorMode.BRIGHTNESS if "brightness" in device.capabilities else ColorMode.ONOFF
+    return (
+        ColorMode.BRIGHTNESS if "brightness" in device.capabilities else ColorMode.ONOFF
+    )
 
 
 class HyperVisuLight(HyperVisuEntity, LightEntity):

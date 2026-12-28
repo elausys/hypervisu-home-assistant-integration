@@ -19,9 +19,15 @@ from .hub import Device, HyperVisuConfigEntry, HyperVisuHub
 PARALLEL_UPDATES = 0
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: HyperVisuConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
     """Add the audio zones."""
-    entry.runtime_data.async_add_platform(Platform.MEDIA_PLAYER, _entities, async_add_entities)
+    entry.runtime_data.async_add_platform(
+        Platform.MEDIA_PLAYER, _entities, async_add_entities
+    )
 
 
 def _entities(hub: HyperVisuHub, device: Device) -> list[HyperVisuEntity]:
@@ -32,8 +38,11 @@ FEATURES = {
     "power": MediaPlayerEntityFeature.TURN_ON | MediaPlayerEntityFeature.TURN_OFF,
     "volume": MediaPlayerEntityFeature.VOLUME_SET,
     "mute": MediaPlayerEntityFeature.VOLUME_MUTE,
-    "play": MediaPlayerEntityFeature.PLAY | MediaPlayerEntityFeature.PAUSE | MediaPlayerEntityFeature.STOP,
-    "skip": MediaPlayerEntityFeature.PREVIOUS_TRACK | MediaPlayerEntityFeature.NEXT_TRACK,
+    "play": MediaPlayerEntityFeature.PLAY
+    | MediaPlayerEntityFeature.PAUSE
+    | MediaPlayerEntityFeature.STOP,
+    "skip": MediaPlayerEntityFeature.PREVIOUS_TRACK
+    | MediaPlayerEntityFeature.NEXT_TRACK,
     "source": MediaPlayerEntityFeature.SELECT_SOURCE,
 }
 
@@ -73,7 +82,11 @@ class HyperVisuMediaPlayer(HyperVisuEntity, MediaPlayerEntity):
         if (playing := self.values.get("playing")) is not None:
             return MediaPlayerState.PLAYING if playing else MediaPlayerState.PAUSED
         # A zone that cannot be switched is always on.
-        return MediaPlayerState.ON if self.values.get("power") or "power" not in self.device.capabilities else None
+        return (
+            MediaPlayerState.ON
+            if self.values.get("power") or "power" not in self.device.capabilities
+            else None
+        )
 
     @override
     async def async_turn_on(self) -> None:

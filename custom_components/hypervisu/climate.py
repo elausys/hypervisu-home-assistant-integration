@@ -2,7 +2,12 @@
 
 from typing import Any, override
 
-from homeassistant.components.climate import ATTR_HVAC_MODE, ClimateEntity, ClimateEntityFeature, HVACMode
+from homeassistant.components.climate import (
+    ATTR_HVAC_MODE,
+    ClimateEntity,
+    ClimateEntityFeature,
+    HVACMode,
+)
 from homeassistant.const import ATTR_TEMPERATURE, Platform, UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -13,9 +18,15 @@ from .hub import Device, HyperVisuConfigEntry, HyperVisuHub
 PARALLEL_UPDATES = 0
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: HyperVisuConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
     """Add the thermostats and air conditioners."""
-    entry.runtime_data.async_add_platform(Platform.CLIMATE, _entities, async_add_entities)
+    entry.runtime_data.async_add_platform(
+        Platform.CLIMATE, _entities, async_add_entities
+    )
 
 
 def _entities(hub: HyperVisuHub, device: Device) -> list[HyperVisuEntity]:
@@ -70,7 +81,7 @@ class HyperVisuThermostat(HyperVisuClimate):
     @override
     def _update(self) -> None:
         super()._update()
-        mode = MODES.get(self.values.get("thermostat_mode"), HVACMode.HEAT)
+        mode = MODES.get(self.values.get("thermostat_mode", ""), HVACMode.HEAT)
         self._attr_hvac_mode = mode
         self._attr_hvac_modes = [mode]
         self._attr_preset_mode = self.values.get("preset")
@@ -93,18 +104,27 @@ class HyperVisuAirConditioner(HyperVisuClimate):
     """An air conditioner."""
 
     _attr_supported_features = (
-        ClimateEntityFeature.TARGET_TEMPERATURE | ClimateEntityFeature.TURN_ON | ClimateEntityFeature.TURN_OFF
+        ClimateEntityFeature.TARGET_TEMPERATURE
+        | ClimateEntityFeature.TURN_ON
+        | ClimateEntityFeature.TURN_OFF
     )
 
     def __init__(self, hub: HyperVisuHub, device: Device) -> None:
         """List the modes."""
-        self._attr_hvac_modes = [HVACMode.OFF, *(MODES[mode] for mode in device.attributes["modes"])]
+        self._attr_hvac_modes = [
+            HVACMode.OFF,
+            *(MODES[mode] for mode in device.attributes["modes"]),
+        ]
         super().__init__(hub, device)
 
     @override
     def _update(self) -> None:
         super()._update()
-        self._attr_hvac_mode = HVACMode.OFF if self.values.get("power") is False else MODES.get(self.values.get("mode"))
+        self._attr_hvac_mode = (
+            HVACMode.OFF
+            if self.values.get("power") is False
+            else MODES.get(self.values.get("mode", ""))
+        )
 
     @override
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
@@ -112,7 +132,10 @@ class HyperVisuAirConditioner(HyperVisuClimate):
         if hvac_mode is HVACMode.OFF:
             await self.async_turn_off()
         else:
-            await self._command("mode", next(mode for mode, shown in MODES.items() if shown is hvac_mode))
+            await self._command(
+                "mode",
+                next(mode for mode, shown in MODES.items() if shown is hvac_mode),
+            )
 
     @override
     async def async_turn_on(self) -> None:
@@ -125,4 +148,7 @@ class HyperVisuAirConditioner(HyperVisuClimate):
         await self._command("power", False)
 
 
-CLASSES = {"thermostat": HyperVisuThermostat, "air_conditioner": HyperVisuAirConditioner}
+CLASSES = {
+    "thermostat": HyperVisuThermostat,
+    "air_conditioner": HyperVisuAirConditioner,
+}

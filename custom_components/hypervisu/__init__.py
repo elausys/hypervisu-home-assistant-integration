@@ -38,15 +38,25 @@ async def async_setup_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry) ->
         key=entry.data.get(CONF_KEY),
         tls_port=entry.data.get(CONF_TLS_PORT) or 443,
     )
-    hub = HyperVisuHub(hass, entry, client, entry.data[CONF_SERIAL], str(integration.version))
+    hub = HyperVisuHub(
+        hass, entry, client, entry.data[CONF_SERIAL], str(integration.version)
+    )
     try:
         await hub.async_connect()
     except NotAuthorized as err:
-        raise ConfigEntryAuthFailed(translation_domain=DOMAIN, translation_key="not_authorized") from err
+        raise ConfigEntryAuthFailed(
+            translation_domain=DOMAIN, translation_key="not_authorized"
+        ) from err
     except HyperVisuError as err:
         async_report_version(hass, entry, err)
-        key = "unsupported_version" if err.code == "unsupported_version" else "server_not_ready"
-        raise ConfigEntryNotReady(translation_domain=DOMAIN, translation_key=key) from err
+        key = (
+            "unsupported_version"
+            if err.code == "unsupported_version"
+            else "server_not_ready"
+        )
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN, translation_key=key
+        ) from err
 
     entry.runtime_data = hub
     entry.async_on_unload(hub.async_close)
@@ -58,8 +68,3 @@ async def async_setup_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry) ->
 async def async_unload_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry) -> None:
     """Remove the entities; the connection closes with the entry."""
     await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
-
-
-async def async_remove_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry) -> None:
-    """Nothing to repair any more."""
-    async_report_version(hass, entry)

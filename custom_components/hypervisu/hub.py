@@ -9,8 +9,12 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers import (
+    device_registry as dr,
+    entity_registry as er,
+    issue_registry as ir,
+)
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .client import HyperVisuClient, HyperVisuError, NotAuthorized
@@ -26,7 +30,15 @@ RETRY_FIRST = 2
 RETRY_MAX = 30
 
 # Reasons that have their own message; any other one is shown as "failed".
-COMMAND_ERRORS = {"cannot_connect", "no_answer", "unreachable", "out_of_range", "not_supported", "unknown_device", "code_required", "bad_code"}
+COMMAND_ERRORS = {"cannot_connect", "no_answer", "unreachable"}
+# What was asked is wrong; nothing failed.
+REFUSALS = {
+    "out_of_range",
+    "not_supported",
+    "unknown_device",
+    "code_required",
+    "bad_code",
+}
 
 
 @dataclass(frozen=True)
@@ -53,7 +65,7 @@ class Device:
         )
 
     def works_like(self, other: Device) -> bool:
-        """Is only the name or the room different?"""
+        """Tell whether only the name or the room is different."""
         return (self.category, self.capabilities, self.attributes) == (
             other.category,
             other.capabilities,
@@ -62,7 +74,11 @@ class Device:
 
 
 @callback
-def async_report_version(hass: HomeAssistant, entry: HyperVisuConfigEntry, error: HyperVisuError | None = None) -> None:
+def async_report_version(
+    hass: HomeAssistant,
+    entry: HyperVisuConfigEntry,
+    error: HyperVisuError | None = None,
+) -> None:
     """Show under Repairs that the server and the integration do not match, until they do."""
     issue_id = f"unsupported_version_{entry.entry_id}"
     if error is None:
@@ -72,17 +88,28 @@ def async_report_version(hass: HomeAssistant, entry: HyperVisuConfigEntry, error
             hass,
             DOMAIN,
             issue_id,
+            config_entry_id=entry.entry_id,
             is_fixable=False,
             severity=ir.IssueSeverity.ERROR,
             translation_key="unsupported_version",
-            translation_placeholders={"name": entry.title, "version": str(error.details.get("server") or "?")},
+            translation_placeholders={
+                "name": entry.title,
+                "version": str(error.details.get("server") or "?"),
+            },
         )
 
 
 class HyperVisuHub:
     """Keeps the devices and states of one server, and its connection."""
 
-    def __init__(self, hass: HomeAssistant, entry: HyperVisuConfigEntry, client: HyperVisuClient, serial: str, version: str) -> None:
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        entry: HyperVisuConfigEntry,
+        client: HyperVisuClient,
+        serial: str,
+        version: str,
+    ) -> None:
         """Prepare the hub; `async_connect` does the work."""
         self.hass = hass
         self.entry = entry
@@ -93,7 +120,9 @@ class HyperVisuHub:
         self.states: dict[str, dict[str, Any]] = {}
         self._client = client
         self._version = version
-        self._platforms: dict[Platform, tuple[Factory, AddConfigEntryEntitiesCallback]] = {}
+        self._platforms: dict[
+            Platform, tuple[Factory, AddConfigEntryEntitiesCallback]
+        ] = {}
         # (platform, device id) -> entities
         self._entities: dict[tuple[Platform, str], list[HyperVisuEntity]] = {}
         self._device_id: str | None = None
@@ -115,7 +144,12 @@ class HyperVisuHub:
         welcome, devices, states = await self._client.async_open(self._version)
         self._set_all(welcome, devices, states)
 
-    def _set_all(self, welcome: dict[str, Any], devices: list[dict[str, Any]], states: dict[str, dict[str, Any]]) -> None:
+    def _set_all(
+        self,
+        welcome: dict[str, Any],
+        devices: list[dict[str, Any]],
+        states: dict[str, dict[str, Any]],
+    ) -> None:
         async_report_version(self.hass, self.entry)
         self.server_version = welcome.get("version") or ""
         self.devices = {data["id"]: Device.from_message(data) for data in devices}
@@ -138,7 +172,9 @@ class HyperVisuHub:
         while True:
             try:
                 if not self.connected:
-                    welcome, devices, states = await self._client.async_open(self._version)
+                    welcome, devices, states = await self._client.async_open(
+                        self._version
+                    )
                     self._set_all(welcome, devices, states)
                     LOGGER.info("Connected to HyperVisu %s again", self.serial)
                     await self._async_apply()
@@ -152,11 +188,16 @@ class HyperVisuHub:
                 if self.connected:
                     LOGGER.info("Connection to HyperVisu %s lost", self.serial)
                 else:
-                    LOGGER.debug("HyperVisu %s does not answer: %s", self.serial, err.code)
+                    LOGGER.debug(
+                        "HyperVisu %s does not answer: %s", self.serial, err.code
+                    )
                 async_report_version(self.hass, self.entry, err)
                 self._set_disconnected()
+                await self._client.async_close()
             except Exception:  # noqa: BLE001
-                LOGGER.exception("Unexpected error on the connection to HyperVisu %s", self.serial)
+                LOGGER.exception(
+                    "Unexpected error on the connection to HyperVisu %s", self.serial
+                )
                 self._set_disconnected()
                 await self._client.async_close()
             await asyncio.sleep(delay + random.uniform(0, 1))  # noqa: S311
@@ -184,8 +225,12 @@ class HyperVisuHub:
             self.states[device_id] = message["state"]
             self._write_states(device_id)
         elif kind == "devices":
-            self.devices = {data["id"]: Device.from_message(data) for data in message["devices"]}
-            self.entry.async_create_task(self.hass, self._async_apply(), "hypervisu devices")
+            self.devices = {
+                data["id"]: Device.from_message(data) for data in message["devices"]
+            }
+            self.entry.async_create_task(
+                self.hass, self._async_apply(), "hypervisu devices"
+            )
 
     @callback
     def _write_states(self, only: str | None = None) -> None:
@@ -197,7 +242,12 @@ class HyperVisuHub:
     # ------------------------------------------------------------- entities
 
     @callback
-    def async_add_platform(self, platform: Platform, factory: Factory, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
+    def async_add_platform(
+        self,
+        platform: Platform,
+        factory: Factory,
+        async_add_entities: AddConfigEntryEntitiesCallback,
+    ) -> None:
         """A platform is ready: give it its entities, now and for later devices."""
         self._platforms[platform] = (factory, async_add_entities)
         self._add_missing(platform)
@@ -221,7 +271,9 @@ class HyperVisuHub:
             for key in list(self._entities):
                 platform, device_id = key
                 device = self.devices.get(device_id)
-                if device and all(entity.device.works_like(device) for entity in self._entities[key]):
+                if device and all(
+                    entity.device.works_like(device) for entity in self._entities[key]
+                ):
                     for entity in self._entities[key]:
                         entity.device = device
                     continue
@@ -237,17 +289,31 @@ class HyperVisuHub:
     def async_clean_registries(self) -> None:
         """Follow names, and forget what the server no longer offers."""
         entities = er.async_get(self.hass)
-        expected = {(platform, entity.unique_id) for (platform, _), items in self._entities.items() for entity in items}
+        expected = {
+            (platform, entity.unique_id)
+            for (platform, _), items in self._entities.items()
+            for entity in items
+        }
         for entity in er.async_entries_for_config_entry(entities, self.entry.entry_id):
             if (entity.domain, entity.unique_id) not in expected:
                 entities.async_remove(entity.entity_id)
 
         devices = dr.async_get(self.hass)
-        shown = {self.identifier(device_id): self.devices[device_id] for _, device_id in self._entities}
+        shown = {
+            self.identifier(device_id): self.devices[device_id]
+            for _, device_id in self._entities
+        }
         for entry in dr.async_entries_for_config_entry(devices, self.entry.entry_id):
             if entry.id == self._device_id:
                 continue
-            device = next((shown[identifier] for identifier in entry.identifiers if identifier in shown), None)
+            device = next(
+                (
+                    shown[identifier]
+                    for identifier in entry.identifiers
+                    if identifier in shown
+                ),
+                None,
+            )
             if device is None:
                 devices.async_remove_device(entry.id)
             elif entry.name != device.name:
@@ -255,13 +321,26 @@ class HyperVisuHub:
 
     # ------------------------------------------------------------- commands
 
-    async def async_command(self, device_id: str, capability: str, value: Any, code: str | None = None) -> None:
+    async def async_command(
+        self, device_id: str, capability: str, value: Any, code: str | None = None
+    ) -> None:
         """Carry out a command, or tell the user why it failed."""
         try:
             await self._client.async_command(device_id, capability, value, code)
         except HyperVisuError as err:
+            placeholders = {
+                "device": self.devices[device_id].name
+                if device_id in self.devices
+                else device_id
+            }
+            if err.code in REFUSALS:
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key=err.code,
+                    translation_placeholders=placeholders,
+                ) from err
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key=err.code if err.code in COMMAND_ERRORS else "failed",
-                translation_placeholders={"device": self.devices[device_id].name if device_id in self.devices else device_id},
+                translation_placeholders=placeholders,
             ) from err

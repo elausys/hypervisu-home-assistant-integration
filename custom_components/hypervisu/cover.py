@@ -19,7 +19,11 @@ from .hub import Device, HyperVisuConfigEntry, HyperVisuHub
 PARALLEL_UPDATES = 0
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: HyperVisuConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
     """Add the shutters."""
     entry.runtime_data.async_add_platform(Platform.COVER, _entities, async_add_entities)
 
@@ -43,9 +47,17 @@ class HyperVisuCover(HyperVisuEntity, CoverEntity):
         if "stop" in device.capabilities:
             features |= CoverEntityFeature.STOP
         if "tilt" in device.capabilities:
-            features |= CoverEntityFeature.OPEN_TILT | CoverEntityFeature.CLOSE_TILT | CoverEntityFeature.SET_TILT_POSITION
+            features |= (
+                CoverEntityFeature.OPEN_TILT
+                | CoverEntityFeature.CLOSE_TILT
+                | CoverEntityFeature.SET_TILT_POSITION
+            )
         self._attr_supported_features = features
-        self._attr_device_class = CoverDeviceClass.BLIND if "tilt" in device.capabilities else CoverDeviceClass.SHUTTER
+        self._attr_device_class = (
+            CoverDeviceClass.BLIND
+            if "tilt" in device.capabilities
+            else CoverDeviceClass.SHUTTER
+        )
         # Without feedback both buttons stay usable: nobody knows where it is.
         self._attr_assumed_state = not self._reported
         super().__init__(hub, device)

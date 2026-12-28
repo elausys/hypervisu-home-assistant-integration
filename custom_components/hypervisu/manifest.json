@@ -1,13 +1,23 @@
 {
   "domain": "hypervisu",
   "name": "HyperVisu",
-  "codeowners": [],
+  "categories": [
+    "hubs_protocols.building_automation"
+  ],
+  "codeowners": [
+    "@elausys"
+  ],
   "config_flow": true,
-  "documentation": "https://hypervisu.com",
+  "connectivity": [
+    "network"
+  ],
+  "documentation": "https://github.com/elausys/hypervisu-home-assistant-integration",
   "integration_type": "hub",
   "iot_class": "local_push",
-  "issue_tracker": "https://hypervisu.com",
+  "issue_tracker": "https://github.com/elausys/hypervisu-home-assistant-integration/issues",
   "requirements": [],
-  "version": "0.2.0",
-  "zeroconf": ["_hypervisu._tcp.local."]
+  "version": "1.0.0",
+  "zeroconf": [
+    "_hypervisu._tcp.local."
+  ]
 }

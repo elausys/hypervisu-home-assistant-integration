@@ -13,9 +13,15 @@ from .hub import Device, HyperVisuConfigEntry, HyperVisuHub
 PARALLEL_UPDATES = 0
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: HyperVisuConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
     """Add the buttons."""
-    entry.runtime_data.async_add_platform(Platform.BUTTON, _entities, async_add_entities)
+    entry.runtime_data.async_add_platform(
+        Platform.BUTTON, _entities, async_add_entities
+    )
 
 
 def _entities(hub: HyperVisuHub, device: Device) -> list[HyperVisuEntity]:

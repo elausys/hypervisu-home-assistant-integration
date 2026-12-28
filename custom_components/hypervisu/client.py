@@ -60,8 +60,12 @@ class PinnedKey(aiohttp.Fingerprint):
         ssl_object = transport.get_extra_info("ssl_object")
         if ssl_object is None:
             return
-        certificate = x509.load_der_x509_certificate(ssl_object.getpeercert(binary_form=True))
-        key = certificate.public_key().public_bytes(Encoding.DER, PublicFormat.SubjectPublicKeyInfo)
+        certificate = x509.load_der_x509_certificate(
+            ssl_object.getpeercert(binary_form=True)
+        )
+        key = certificate.public_key().public_bytes(
+            Encoding.DER, PublicFormat.SubjectPublicKeyInfo
+        )
         got = hashlib.sha256(key).digest()
         if got != self.fingerprint:
             host, port, *_ = transport.get_extra_info("peername")
@@ -99,7 +103,9 @@ async def async_identify(session: aiohttp.ClientSession, host: str) -> Identity:
     address = f"{_bracketed(name)}:{port}" if port else _bracketed(name)
     try:
         async with session.get(
-            f"http://{address}/app/api/identity", timeout=REQUEST_TIMEOUT, allow_redirects=False
+            f"http://{address}/app/api/identity",
+            timeout=REQUEST_TIMEOUT,
+            allow_redirects=False,
         ) as response:
             body = await response.json(content_type=None)
             data = body["data"]
@@ -170,17 +176,19 @@ class HyperVisuClient:
             if body.get("serial") != self._serial:
                 raise HyperVisuError("wrong_server")
             return str(body["token"])
-        code = body.get("code") if isinstance(body, dict) else None
+        reason = body.get("code") if isinstance(body, dict) else None
         raise HyperVisuError(
             {
                 "BAD_CODE": "bad_code",
                 "BRIDGE_OFF": "bridge_off",
                 "TOO_MANY_TRIES": "too_many_tries",
                 "HTTPS_REQUIRED": "cannot_connect",
-            }.get(str(code), "unknown")
+            }.get(str(reason), "unknown")
         )
 
-    async def async_open(self, version: str) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    async def async_open(
+        self, version: str
+    ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, dict[str, Any]]]:
         """Connect and return the welcome, the devices and their states."""
         try:
             async with asyncio.timeout(OPENING_TIMEOUT):
@@ -190,10 +198,14 @@ class HyperVisuClient:
                     ssl=self._ssl,
                     max_msg_size=16 * 1024 * 1024,
                 )
-                await self._ws.send_json({"type": "hello", "token": self._token, "version": version})
+                await self._ws.send_json(
+                    {"type": "hello", "token": self._token, "version": version}
+                )
                 welcome = await self._expect("welcome")
                 if welcome.get("api") != API_VERSION:
-                    raise HyperVisuError("unsupported_version", server=welcome.get("version"))
+                    raise HyperVisuError(
+                        "unsupported_version", server=welcome.get("version")
+                    )
                 devices = (await self._expect("devices"))["devices"]
                 states = (await self._expect("states"))["states"]
         except aiohttp.ServerFingerprintMismatch as err:
@@ -212,7 +224,7 @@ class HyperVisuClient:
             message = await self._ws.receive()
             if message.type is not aiohttp.WSMsgType.TEXT:
                 self._raise_closed()
-            data = message.json()
+            data: dict[str, Any] = message.json()
             if data.get("type") == wanted:
                 return data
 
@@ -231,7 +243,9 @@ class HyperVisuClient:
                     break
                 data = message.json()
                 if data.get("type") == "result":
-                    if (answer := self._answers.pop(data.get("n"), None)) and not answer.done():
+                    if (
+                        answer := self._answers.pop(data.get("n"), None)
+                    ) and not answer.done():
                         answer.set_result(data)
                 else:
                     on_message(data)
@@ -242,14 +256,25 @@ class HyperVisuClient:
                     answer.set_exception(HyperVisuError("cannot_connect"))
             self._answers.clear()
 
-    async def async_command(self, device_id: str, capability: str, value: Any, code: str | None = None) -> None:
+    async def async_command(
+        self, device_id: str, capability: str, value: Any, code: str | None = None
+    ) -> None:
         """Send a command and wait until the server has carried it out."""
         if self._ws is None or self._ws.closed:
             raise HyperVisuError("cannot_connect")
         number = next(self._numbers)
-        answer: asyncio.Future[dict[str, Any]] = asyncio.get_running_loop().create_future()
+        answer: asyncio.Future[dict[str, Any]] = (
+            asyncio.get_running_loop().create_future()
+        )
         self._answers[number] = answer
-        message = {"type": "command", "n": number, "id": device_id, "capability": capability, "op": "set", "value": value}
+        message: dict[str, Any] = {
+            "type": "command",
+            "n": number,
+            "id": device_id,
+            "capability": capability,
+            "op": "set",
+            "value": value,
+        }
         if code is not None:
             message["code"] = code
         try:

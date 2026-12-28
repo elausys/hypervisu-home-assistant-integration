@@ -14,7 +14,11 @@ from .hub import Device, HyperVisuConfigEntry, HyperVisuHub
 PARALLEL_UPDATES = 0
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: HyperVisuConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: HyperVisuConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
     """Add the fans."""
     entry.runtime_data.async_add_platform(Platform.FAN, _entities, async_add_entities)
 
@@ -60,7 +64,12 @@ class HyperVisuFan(HyperVisuEntity, FanEntity):
             self._attr_percentage = 0 if self.values.get("power") is False else None
 
     @override
-    async def async_turn_on(self, percentage: int | None = None, preset_mode: str | None = None, **kwargs: Any) -> None:
+    async def async_turn_on(
+        self,
+        percentage: int | None = None,
+        preset_mode: str | None = None,
+        **kwargs: Any,
+    ) -> None:
         """Turn on, at a speed or in a mode if one is given."""
         if preset_mode is not None:
             await self.async_set_preset_mode(preset_mode)
@@ -81,7 +90,13 @@ class HyperVisuFan(HyperVisuEntity, FanEntity):
             await self.async_turn_off()
         else:
             # A third of 100 is written as 33: that is still the first speed.
-            await self._command("level", min(self._speeds, max(1, math.ceil((percentage - 1) * self._speeds / 100))))
+            await self._command(
+                "level",
+                min(
+                    self._speeds,
+                    max(1, math.ceil((percentage - 1) * self._speeds / 100)),
+                ),
+            )
 
     @override
     async def async_set_preset_mode(self, preset_mode: str) -> None:
