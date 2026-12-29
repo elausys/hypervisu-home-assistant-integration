@@ -41,7 +41,7 @@
       "bridge_off": "이 HyperVisu 서버에서 Home Assistant 브리지가 꺼져 있습니다.",
       "cannot_connect": "이 주소에서 서버가 응답하지 않습니다.",
       "not_hypervisu": "이 주소는 HyperVisu 서버의 주소가 아닙니다.",
-      "server_too_old": "이 HyperVisu 서버는 Home Assistant와 함께 사용하기 전에 업데이트해야 합니다.",
+      "server_too_old": "이 HyperVisu 서버는 Home Assistant와 함께 사용하기 전에 버전 3.2.0 이상으로 업데이트해야 합니다.",
       "too_many_tries": "시도 횟수가 너무 많습니다. 1분간 기다리세요.",
       "wrong_server": "이 주소에서 다른 HyperVisu 서버가 응답합니다.",
       "unknown": "예기치 않은 오류"

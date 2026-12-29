@@ -41,7 +41,7 @@
       "bridge_off": "A ponte Home Assistant está desligada neste servidor HyperVisu.",
       "cannot_connect": "O servidor não responde neste endereço.",
       "not_hypervisu": "Este endereço não pertence a um servidor HyperVisu.",
-      "server_too_old": "Este servidor HyperVisu precisa de uma atualização antes de poder ser usado com o Home Assistant.",
+      "server_too_old": "Este servidor HyperVisu precisa da versão 3.2.0 ou posterior antes de poder ser usado com o Home Assistant.",
       "too_many_tries": "Demasiadas tentativas. Aguarde um minuto.",
       "wrong_server": "Outro servidor HyperVisu responde neste endereço.",
       "unknown": "Erro inesperado"

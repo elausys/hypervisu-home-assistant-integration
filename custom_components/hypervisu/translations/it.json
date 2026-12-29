@@ -41,7 +41,7 @@
       "bridge_off": "Il bridge Home Assistant è disattivato su questo server HyperVisu.",
       "cannot_connect": "Il server non risponde a questo indirizzo.",
       "not_hypervisu": "Questo indirizzo non è di un server HyperVisu.",
-      "server_too_old": "Questo server HyperVisu deve essere aggiornato prima di poter essere usato con Home Assistant.",
+      "server_too_old": "Questo server HyperVisu deve essere aggiornato alla versione 3.2.0 o successiva prima di poter essere usato con Home Assistant.",
       "too_many_tries": "Troppi tentativi. Attendi un minuto.",
       "wrong_server": "A questo indirizzo risponde un altro server HyperVisu.",
       "unknown": "Errore imprevisto"

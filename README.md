@@ -43,7 +43,8 @@ without a cloud account.
 
 - Home Assistant 2026.11 or later, on the HyperVisu server itself or on another machine of the same local
   network.
-- A HyperVisu server with the *Home Assistant bridge*. The set-up tells you when the server needs an update.
+- **HyperVisu server 3.2.0 or later**, the first version with the *Home Assistant bridge*. The set-up tells you
+  when the server needs an update.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation

@@ -41,7 +41,7 @@
       "bridge_off": "इस HyperVisu सर्वर पर Home Assistant ब्रिज बंद है।",
       "cannot_connect": "इस पते पर सर्वर जवाब नहीं देता।",
       "not_hypervisu": "यह पता किसी HyperVisu सर्वर का नहीं है।",
-      "server_too_old": "Home Assistant के साथ उपयोग से पहले इस HyperVisu सर्वर को अपडेट करना होगा।",
+      "server_too_old": "Home Assistant के साथ उपयोग से पहले इस HyperVisu सर्वर को संस्करण 3.2.0 या उसके बाद के संस्करण में अपडेट करना होगा।",
       "too_many_tries": "बहुत अधिक प्रयास। एक मिनट रुकें।",
       "wrong_server": "इस पते पर कोई दूसरा HyperVisu सर्वर जवाब देता है।",
       "unknown": "अनपेक्षित त्रुटि"

@@ -18,8 +18,8 @@ Home Assistant talks to the server **over the local network**. No cloud account 
 
 ## Supported devices
 
-- A HyperVisu server that has the *Home Assistant bridge*. If yours does not have it yet, update the
-  server: the set-up tells you when the server is too old.
+- **HyperVisu server 3.2.0 or later**, the first version with the *Home Assistant bridge*. Update an older
+  server first: the set-up tells you when the server is too old.
 - Home Assistant 2026.11 or later, on the HyperVisu server itself or on another machine.
 
 One integration can connect to several servers: add each of them.
@@ -28,12 +28,13 @@ Not supported: reaching the server over the internet. The connection only works 
 
 ## Prerequisites
 
-1. Home Assistant and the HyperVisu server are on the same local network.
-2. You can sign in to the HyperVisu admin panel as an administrator.
-3. In the admin panel, open **Services → Applications → Home Assistant bridge** and switch it on.
+1. The HyperVisu server has version 3.2.0 or later.
+2. Home Assistant and the HyperVisu server are on the same local network.
+3. You can sign in to the HyperVisu admin panel as an administrator.
+4. In the admin panel, open **Services → Applications → Home Assistant bridge** and switch it on.
    If the MQTT settings already announce the devices to Home Assistant, the page asks you to switch that
    off first: with both, each device would appear twice.
-4. On the same page, choose **Pair a Home Assistant**. It shows a code of 8 digits, which works once and
+5. On the same page, choose **Pair a Home Assistant**. It shows a code of 8 digits, which works once and
    for 10 minutes.
 
 ## Set up
@@ -153,9 +154,10 @@ Voice: expose the entities under **Settings → Voice assistants → Expose**, t
 1. Switch on the Home Assistant bridge in the HyperVisu admin panel.
 2. Choose **Add integration → HyperVisu** and enter the address of the server.
 
-### "This HyperVisu server needs an update"
+### "This HyperVisu server needs version 3.2.0 or later"
 
-**Cause**: the server does not have the Home Assistant bridge yet. Update it from its admin panel.
+**Cause**: the server does not have the Home Assistant bridge, which exists since version 3.2.0. Update the
+server from its admin panel.
 
 ### "This code is wrong or no longer valid"
 

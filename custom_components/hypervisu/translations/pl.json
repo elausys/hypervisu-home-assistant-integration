@@ -41,7 +41,7 @@
       "bridge_off": "Most Home Assistant jest wyłączony na tym serwerze HyperVisu.",
       "cannot_connect": "Serwer nie odpowiada pod tym adresem.",
       "not_hypervisu": "Ten adres nie należy do serwera HyperVisu.",
-      "server_too_old": "Ten serwer HyperVisu wymaga aktualizacji, zanim będzie można go używać z Home Assistant.",
+      "server_too_old": "Ten serwer HyperVisu wymaga wersji 3.2.0 lub nowszej, zanim będzie można go używać z Home Assistant.",
       "too_many_tries": "Zbyt wiele prób. Poczekaj minutę.",
       "wrong_server": "Pod tym adresem odpowiada inny serwer HyperVisu.",
       "unknown": "Nieoczekiwany błąd"

@@ -41,7 +41,7 @@
       "bridge_off": "جسر Home Assistant متوقف على خادم HyperVisu هذا.",
       "cannot_connect": "الخادم لا يجيب على هذا العنوان.",
       "not_hypervisu": "هذا العنوان لا يخص خادم HyperVisu.",
-      "server_too_old": "يحتاج خادم HyperVisu هذا إلى تحديث قبل استخدامه مع Home Assistant.",
+      "server_too_old": "يحتاج خادم HyperVisu هذا إلى الإصدار 3.2.0 أو أحدث قبل استخدامه مع Home Assistant.",
       "too_many_tries": "محاولات كثيرة جدًا. انتظر دقيقة.",
       "wrong_server": "يجيب خادم HyperVisu آخر على هذا العنوان.",
       "unknown": "خطأ غير متوقع"

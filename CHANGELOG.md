@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The documentation and the set-up name the version the server needs: HyperVisu server 3.2.0 or later.
+
 ## 1.0.0
 
 First public release.

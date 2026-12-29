@@ -41,7 +41,7 @@
       "bridge_off": "Puntea Home Assistant este oprită pe acest server HyperVisu.",
       "cannot_connect": "Serverul nu răspunde la această adresă.",
       "not_hypervisu": "Această adresă nu aparține unui server HyperVisu.",
-      "server_too_old": "Acest server HyperVisu are nevoie de o actualizare înainte de a putea fi folosit cu Home Assistant.",
+      "server_too_old": "Acest server HyperVisu are nevoie de versiunea 3.2.0 sau mai nouă înainte de a putea fi folosit cu Home Assistant.",
       "too_many_tries": "Prea multe încercări. Așteptați un minut.",
       "wrong_server": "Un alt server HyperVisu răspunde la această adresă.",
       "unknown": "Eroare neașteptată"

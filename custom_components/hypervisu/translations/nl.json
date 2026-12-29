@@ -41,7 +41,7 @@
       "bridge_off": "De Home Assistant-brug is uitgeschakeld op deze HyperVisu-server.",
       "cannot_connect": "De server antwoordt niet op dit adres.",
       "not_hypervisu": "Dit adres is niet van een HyperVisu-server.",
-      "server_too_old": "Deze HyperVisu-server heeft een update nodig voordat hij met Home Assistant kan worden gebruikt.",
+      "server_too_old": "Deze HyperVisu-server heeft versie 3.2.0 of later nodig voordat hij met Home Assistant kan worden gebruikt.",
       "too_many_tries": "Te veel pogingen. Wacht een minuut.",
       "wrong_server": "Een andere HyperVisu-server antwoordt op dit adres.",
       "unknown": "Onverwachte fout"
